@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid white;
+    margin: 15px 0;
+}
+
+p {
+    color: white;
+    font-size: 1.1rem;
+    max-width: 400px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 25px;
+    background: #ff4081;
+    color: white;
+    cursor: pointer;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.8rem; }
+    .photo { width: 140px; height: 140px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Happy Birthday, <span id="name">PRADEEP GURUNG</span>! 🎉</h1>
+
+    <!-- Photo -->
+    <img src="photo.jpg" class="photo" alt="Birthday Photo">
+
+    <p>Wishing you the happiest birthday filled with love, laughter, and beautiful moments. May this special day bring you endless joy and remind you how truly special and appreciated you are. May the year ahead be full of success, good health, new adventures, and dreams coming true. Keep smiling, keep shining, and never stop being the wonderful person that you are. Today is all about you — enjoy every moment and make it unforgettable! 🎉🎂</p>
+    <p><b>Happy Birthday! 🎉🎂 Hope your day is full of fun, cake, and good times!</b></p>
+
+    <button onclick="startConfetti()">Celebrate 🎊</button>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+let confetti = [];
+
+function createConfetti() {
+    for (let i = 0; i < 120; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height - canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 50,
+            color: `hsl(${Math.random() * 360}, 100%, 50%)`
+        });
+    }
+}
+
+function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+        c.y += 3;
+        if (c.y > canvas.height) {
+            c.y = -10;
+            c.x = Math.random() * canvas.width;
+        }
+    });
+}
+
+let animation;
+
+function startConfetti() {
+    confetti = [];
+    createConfetti();
+    if (!animation) {
+        animation = setInterval(drawConfetti, 20);
+    }
+}
+</script>
+
+</body>
+</html>
