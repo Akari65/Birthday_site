@@ -74,11 +74,11 @@ canvas {
 
     <!-- Photo -->
     <img src="photo.jpg" class="photo" alt="Birthday Photo">
-
+    <audio id="birthdaySong" src="song.mp3" preload="auto"></audio>
     <p>Wishing you the happiest birthday filled with love, laughter, and beautiful moments. May this special day bring you endless joy and remind you how truly special and appreciated you are. May the year ahead be full of success, good health, new adventures, and dreams coming true. Keep smiling, keep shining, and never stop being the wonderful person that you are. Today is all about you — enjoy every moment and make it unforgettable! 🎉🎂</p>
     <p><b>Happy Birthday! 🎉🎂 Hope your day is full of fun, cake, and good times!</b></p>
 
-    <button onclick="startConfetti()">Celebrate 🎊</button>
+    <button onclick="startCelebration()">Celebrate 🎊</button>
 </div>
 
 <canvas id="confettiCanvas"></canvas>
@@ -129,6 +129,14 @@ function startConfetti() {
     if (!animation) {
         animation = setInterval(drawConfetti, 20);
     }
+}
+function startCelebration() {
+    startConfetti();
+    var song = document.getElementById("birthdaySong");
+    song.currentTime = 0;
+    song.play().catch(function(error) {
+        console.log("Playback blocked:", error);
+    });
 }
 </script>
 
